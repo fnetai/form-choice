@@ -84,21 +84,23 @@ test('several of a list: the answer is a list, in the order of the options; min 
   await screen.remove();
 });
 
-test('several of a list with min: held when something is picked; nothing picked is what required decides', async () => {
-  // Not required: the question can be passed over, and min is about an answer that is given.
+test('several of a list with min: at least so many, also when nothing is picked at all', async () => {
   let { answers, screen } = await show({ options: ['Tea', 'Coffee', 'Water'], multiple: true, min: 2 });
   await ok();
-  assert.deepEqual(answers, [[]]);
-  await screen.remove();
-
-  // Required as well: nothing picked is refused, and so is one.
-  ({ answers, screen } = await show({ options: ['Tea', 'Coffee', 'Water'], multiple: true, min: 2, required: true }));
-  await ok();
-  assert.ok(q('.asya-message'), 'nothing picked is not sent');
+  assert.equal(q('.asya-message').textContent, 'Please pick at least 2.');
   await click(option('Tea'));
   await ok();
   assert.equal(q('.asya-message').textContent, 'Please pick at least 2.');
   assert.deepEqual(answers, []);
+  await click(option('Water'));
+  await ok();
+  assert.deepEqual(answers, [['Tea', 'Water']]);
+  await screen.remove();
+
+  // Without min, and not required: the question can be passed over.
+  ({ answers, screen } = await show({ options: ['Tea', 'Coffee'], multiple: true, max: 1 }));
+  await ok();
+  assert.deepEqual(answers, [[]]);
   await screen.remove();
 });
 

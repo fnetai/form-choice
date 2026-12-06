@@ -60,7 +60,7 @@ queries:
 
 # `@fnet/form-choice`
 
-The reference for `@fnet/form-choice` 0.1.1, the first release, on `@fnet/react-layout-asya`
+The reference for `@fnet/form-choice` 0.1.2, on `@fnet/react-layout-asya`
 0.2.3, built with the Flownet CLI after 1.28.0 and run with React 18.3. Each statement about
 what is picked and what is answered is a test in `tests/choice.test.mjs`, which clicks and
 types in the form in a DOM.
@@ -136,12 +136,12 @@ and `label` what the person reads; `description` is a second, smaller line.
 | `type: checkbox`, `label: ...` | one box with words beside it | `true` or `false`. With `required`, it has to be ticked |
 | options with `image` | cards with the picture over the words, in a grid | as a list without pictures |
 
-- **`min` and `max`** are held when something is picked: with `min: 2` and one option
-  ticked, sending says `Please pick at least 2.` Nothing ticked is "no answer", which
-  `required` decides: without `required` the question can be passed over and the answer
-  is `[]`, also with `min`. To ask for at least one, say `required: true` (with or without
-  `min`). `@fnet/form-ranking` reads `min` the other way: there `min` alone asks for an
-  answer.
+- **`min` asks for at least so many**, also when nothing is picked at all: with `min: 2`,
+  sending with none or one ticked says `Please pick at least 2.` So `min: 1` is "pick at
+  least one", without `required`. (Until 0.1.1 nothing ticked was "no answer", which only
+  `required` refused: with `min` and without `required`, an empty list was sent.)
+- **`max`** is held when something is picked. Without `min` and `required`, the question
+  can be passed over and the answer is `[]`.
 - **A value given to start with that is not an option**, when there is an Other, is what
   was typed there.
 
