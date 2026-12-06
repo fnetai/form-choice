@@ -32,7 +32,7 @@ The Flownet form for a question that is answered by picking: one of a list, seve
 list, an Other that is typed, yes or no, accept or not, a box to tick, options with pictures.
 It is the frame of a screen (`@fnet/react-layout-asya`) with a list of options in it.
 
-The documents describe `@fnet/form-choice` 0.1.1, the first release, on
+The documents describe `@fnet/form-choice` 0.1.2, on
 `@fnet/react-layout-asya` 0.2.3, built with the Flownet CLI after 1.28.0.
 
 ## Documents

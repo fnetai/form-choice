@@ -176,6 +176,9 @@ export default (props) => {
     }
   };
 
+  // Several of a list, and at least so many: nothing picked is then not something to send.
+  const needsSome = multiple && Number(input.min) > 0;
+
   const pictures = options.some(option => option.image);
   const role = multiple || box ? 'checkbox' : 'radio';
 
@@ -185,9 +188,12 @@ export default (props) => {
       answer={{
         value: answer,
         // A box always has an answer (ticked or not); whether it must be ticked is validate's.
-        required: input.required === true && !box,
+        // A list with nothing picked is no answer to the frame, and it asks validate only
+        // about an answer: so with min, the frame is told that one is required, in the
+        // words of min.
+        required: (input.required === true || needsSome) && !box,
         validate,
-        messages: input.messages,
+        messages: needsSome ? { ...input.messages, required: say('min', input.min) } : input.messages,
         hint: input.hint
       }}
       actionAnswer={send}
