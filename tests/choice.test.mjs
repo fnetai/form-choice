@@ -84,6 +84,24 @@ test('several of a list: the answer is a list, in the order of the options; min 
   await screen.remove();
 });
 
+test('several of a list with min: held when something is picked; nothing picked is what required decides', async () => {
+  // Not required: the question can be passed over, and min is about an answer that is given.
+  let { answers, screen } = await show({ options: ['Tea', 'Coffee', 'Water'], multiple: true, min: 2 });
+  await ok();
+  assert.deepEqual(answers, [[]]);
+  await screen.remove();
+
+  // Required as well: nothing picked is refused, and so is one.
+  ({ answers, screen } = await show({ options: ['Tea', 'Coffee', 'Water'], multiple: true, min: 2, required: true }));
+  await ok();
+  assert.ok(q('.asya-message'), 'nothing picked is not sent');
+  await click(option('Tea'));
+  await ok();
+  assert.equal(q('.asya-message').textContent, 'Please pick at least 2.');
+  assert.deepEqual(answers, []);
+  await screen.remove();
+});
+
 test('two picks before the screen is drawn again both count', async () => {
   const { answers, screen } = await show({ options: ['Tea', 'Coffee', 'Water'], multiple: true });
   await act(async () => {
