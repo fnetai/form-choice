@@ -138,7 +138,10 @@ and `label` what the person reads; `description` is a second, smaller line.
 
 - **`min` and `max`** are held when something is picked: with `min: 2` and one option
   ticked, sending says `Please pick at least 2.` Nothing ticked is "no answer", which
-  `required` decides.
+  `required` decides: without `required` the question can be passed over and the answer
+  is `[]`, also with `min`. To ask for at least one, say `required: true` (with or without
+  `min`). `@fnet/form-ranking` reads `min` the other way: there `min` alone asks for an
+  answer.
 - **A value given to start with that is not an option**, when there is an Other, is what
   was typed there.
 
